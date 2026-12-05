@@ -1,6 +1,6 @@
 {
   "name": "@droppii-org/wasm-client-sdk",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "open im sdk for web",
   "source": "src/index.ts",
   "main": "lib/index.js",
@@ -17,7 +17,8 @@
   },
   "files": [
     "lib/**/*",
-    "assets/**/*"
+    "assets/**/*",
+    "THIRD_PARTY_NOTICES"
   ],
   "scripts": {
     "build": "rimraf lib && rollup -c && tsc-alias",
@@ -33,7 +34,7 @@
     "type": "git",
     "url": "git+https://github.com/droppii/droppii-wasm-client-sdk.git"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": {
     "name": "blooming",
     "email": "blooming2477@gmail.com",
