@@ -1,0 +1,35 @@
+THIRD-PARTY NOTICES — @droppii-org/wasm-client-sdk
+
+This package is licensed under AGPL-3.0-only (see LICENSE). It ships or bundles
+the third-party components below. Each is used under its own license; the full
+license text of each is available at the source given.
+
+1. wasm_exec.js (assets/wasm_exec.js)
+   Project: Go programming language, misc/wasm
+   Copyright 2018 The Go Authors. All rights reserved.
+   License: BSD-3-Clause
+   Source: https://github.com/golang/go/blob/master/LICENSE
+
+2. sql-wasm.wasm (assets/sql-wasm.wasm) and @jlongster/sql.js
+   Project: @jlongster/sql.js 1.6.7 (fork of sql.js)
+   Copyright (c) 2017 sql.js authors
+   License: MIT
+   Source: https://github.com/sql-js/sql.js
+   Note: the WASM binary embeds SQLite, which is in the public domain
+   (https://www.sqlite.org/copyright.html).
+
+3. absurd-sql (and the absurd-sql-optimized build used by this SDK)
+   Copyright 2021 James Long
+   License: MIT
+   Source: https://github.com/jlongster/absurd-sql
+
+4. rpc-shooter
+   Project: rpc-shooter 0.0.14
+   License: Apache-2.0
+   Source: https://github.com/kinglisky/rpc-shooter
+
+5. squel
+   Project: squel 5.13.0
+   Copyright (c) Ramesh Nair
+   License: MIT
+   Source: https://github.com/hiddentao/squel
