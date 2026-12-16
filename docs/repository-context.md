@@ -45,7 +45,7 @@ Dùng credential được cấp cho đúng môi trường. Không lưu secret ho
 
 ## 5. Tiêu chuẩn chung và duy trì
 
-Áp dụng [Engineering Standards](https://github.com/droppii/engineering-knowledge/blob/main/handbook/standards/standards.md), [Principles](https://github.com/droppii/engineering-knowledge/blob/main/handbook/principles/principles.md) và [AI Context](https://github.com/droppii/engineering-knowledge/blob/main/handbook/ai-context/README.md). Cấu trúc đang có giải thích cách tìm mã; những phần chưa theo tiêu chuẩn cần được cải thiện khi sửa, không trở thành ngoại lệ mặc định.
+Áp dụng [Engineering Standards](https://github.com/droppii/engineering-knowledge/blob/main/handbook/standards/README.md), [Principles](https://github.com/droppii/engineering-knowledge/blob/main/handbook/principles/README.md) và [AI Context](https://github.com/droppii/engineering-knowledge/blob/main/handbook/ai-context/README.md). Cấu trúc đang có giải thích cách tìm mã; những phần chưa theo tiêu chuẩn cần được cải thiện khi sửa, không trở thành ngoại lệ mặc định.
 
 Cập nhật tài liệu này trong cùng thay đổi khi module, toolchain, public contract, pipeline hoặc điều kiện kiểm thử thay đổi. Quyết định đặc thù cần được ghi ở repository; kiến thức và tiêu chuẩn dùng chung được duy trì tại Engineering Knowledge.
 
