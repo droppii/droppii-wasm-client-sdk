@@ -28,7 +28,6 @@ Repo không có workflow CI trên pull request; không có lệnh chạy local v
 | `src/api/worker.ts`, `src/api/index.ts` | Web Worker và kết nối DB; bundle thành `lib/worker.js` theo `rollup.config.js` |
 | `assets/` | `sql-wasm.wasm`, `wasm_exec.js` đi kèm gói (không có `openIM.wasm`) |
 | `.core-sync-state.json`, `SYNC-CHANGELOG.md` | Trạng thái và nhật ký đồng bộ với lõi Go |
-| `docs/repository-context.md` | Điểm bắt đầu theo loại thay đổi, chuỗi phát hành, cách kiểm |
 
 ## Quy ước và bẫy
 
@@ -59,7 +58,7 @@ Handbook là nguồn của mọi quy tắc; file này không nhắc lại quy t�
 - [data-protection](https://github.com/droppii/engineering-knowledge/blob/main/handbook/standards/rules/data-protection.md)
 - [documentation](https://github.com/droppii/engineering-knowledge/blob/main/handbook/standards/rules/documentation.md)
 
-## Tài liệu sâu hơn
+## Tài liệu
 
-- [docs/repository-context.md](docs/repository-context.md): điểm bắt đầu trong mã, chuỗi phát hành web, hợp đồng dữ liệu với các tầng chat khác
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): điểm bắt đầu trong mã, chuỗi phát hành web, hợp đồng dữ liệu với các tầng chat khác
 - [SYNC-CHANGELOG.md](SYNC-CHANGELOG.md): từng lần đồng bộ từ lõi Go
