@@ -1,7 +1,8 @@
 {
   "components": {
-    "wasm-client-sdk": {
+    "droppii-wasm-client-sdk": {
       "path": ".",
+      "deployment_path": "library",
       "build": ["bash", "-c", "npm ci && npm run build"],
       "test": ["bash", "-c", "npm test -- --ci --passWithNoTests"]
     }
