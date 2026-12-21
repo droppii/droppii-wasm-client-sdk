@@ -1,0 +1,10 @@
+{
+  "components": {
+    "wasm-client-sdk": {
+      "path": ".",
+      "build": ["bash", "-c", "npm ci && npm run build"],
+      "test": ["bash", "-c", "npm test -- --ci --passWithNoTests"]
+    }
+  },
+  "requires": ["node"]
+}
