@@ -3,8 +3,8 @@
     "droppii-wasm-client-sdk": {
       "path": ".",
       "deployment_path": "library",
-      "build": ["bash", "-c", "npm ci && npm run build"],
-      "test": ["bash", "-c", "npm test -- --ci --passWithNoTests"]
+      "build": ["bash", "-c", "npm ci && npm exec --no -- eslint ./src/ && npm run typecheck && npm run build"],
+      "test": ["bash", "-c", "npm test -- --ci"]
     }
   },
   "requires": ["node"]

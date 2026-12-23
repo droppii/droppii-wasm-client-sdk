@@ -1,0 +1,32 @@
+name: CI
+
+# The check `ci` of every pull request into main. It runs the build and test
+# commands that .engineering/workspace.json declares, read from that file, so
+# CI and Ainery's verification run the same commands.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build (lint, typecheck, build)
+        run: bash -c "$(jq -r '.components["droppii-wasm-client-sdk"].build[2]' .engineering/workspace.json)"
+
+      - name: Test
+        run: bash -c "$(jq -r '.components["droppii-wasm-client-sdk"].test[2]' .engineering/workspace.json)"
