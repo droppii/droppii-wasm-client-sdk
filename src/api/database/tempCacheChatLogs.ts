@@ -3,7 +3,7 @@ import {
   TempCacheClientMessage,
   batchInsertTempCacheMessageList as databseBatchInsertTempCacheMessageList,
 } from '@/sqls';
-import { convertToSnakeCaseObject, formatResponse } from '@/utils';
+import { convertToSnakeCaseObject, formatResponse, parseList } from '@/utils';
 import { getInstance } from './instance';
 
 export async function batchInsertTempCacheMessageList(
@@ -11,9 +11,9 @@ export async function batchInsertTempCacheMessageList(
 ): Promise<string> {
   try {
     const db = await getInstance();
-    const messageList = (
-      JSON.parse(messageListStr) as TempCacheClientMessage[]
-    ).map((v: Record<string, unknown>) => convertToSnakeCaseObject(v));
+    const messageList = parseList<TempCacheClientMessage>(messageListStr).map(
+      (v: Record<string, unknown>) => convertToSnakeCaseObject(v)
+    );
 
     const execResult = databseBatchInsertTempCacheMessageList(db, messageList);
 

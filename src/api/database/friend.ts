@@ -18,6 +18,7 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  parseList,
 } from '@/utils';
 import { getInstance } from './instance';
 
@@ -225,7 +226,7 @@ export async function getFriendInfoList(
 
     const execResult = databaseGetFriendInfoList(
       db,
-      JSON.parse(friendUserIDListStr)
+      parseList(friendUserIDListStr)
     );
 
     return formatResponse(
@@ -260,7 +261,7 @@ export async function updateColumnsFriend(
 
     databaseupdateColumnsFriend(
       db,
-      JSON.parse(friendUserIDListStr),
+      parseList(friendUserIDListStr),
       localFriend
     );
 
@@ -300,7 +301,7 @@ export async function batchInsertFriend(
   try {
     const db = await getInstance();
 
-    const list = JSON.parse(localFriendListStr) as LocalFriend[];
+    const list = parseList<LocalFriend>(localFriendListStr);
 
     list.map(item => {
       const localFriend = convertToSnakeCaseObject(

@@ -10,13 +10,14 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  parseList,
 } from '@/utils';
 import { DatabaseErrorCode } from '@/constant';
 
 export async function getStrangerInfo(userIDListStr: string): Promise<string> {
   try {
     const db = await getInstance();
-    const execResult = databaseGetStrangerInfo(db, JSON.parse(userIDListStr));
+    const execResult = databaseGetStrangerInfo(db, parseList(userIDListStr));
 
     return formatResponse(
       converSqlExecResult(execResult[0], 'CamelCase', [], {
@@ -38,8 +39,8 @@ export function setStrangerInfo(
   localStrangerInfoListStr: string
 ): Promise<string> {
   try {
-    const localStrangerInfoList = (
-      JSON.parse(localStrangerInfoListStr) as LocalStranger[]
+    const localStrangerInfoList = parseList<LocalStranger>(
+      localStrangerInfoListStr
     ).map(
       item =>
         convertToSnakeCaseObject(

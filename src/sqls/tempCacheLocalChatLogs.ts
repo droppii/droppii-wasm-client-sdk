@@ -35,6 +35,9 @@ export function batchInsertTempCacheMessageList(
   db: Database,
   messageList: TempCacheClientMessage[]
 ): QueryExecResult[] {
+  if (messageList.length === 0) {
+    return [];
+  }
   const sql = squel
     .insert()
     .into('temp_cache_local_chat_logs')

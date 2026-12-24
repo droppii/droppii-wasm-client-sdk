@@ -7,6 +7,7 @@ export function alterTable(db: Database) {
   alter021(db);
   alter060(db);
   alter080(db);
+  alter093(db);
 }
 
 function alter351(db: Database) {
@@ -87,5 +88,21 @@ function alter080(db: Database) {
     );
   } catch (error) {
     // alter table error
+  }
+}
+
+function alter093(db: Database) {
+  try {
+    db.exec(
+      `
+        ALTER TABLE local_app_sdk_version ADD COLUMN installed numeric;
+        `
+    );
+  } catch (error) {
+    // The column is already there on a new or migrated database. Any other
+    // error must fail init: without the column every write to the table fails.
+    if (!/duplicate column name/i.test((error as Error).message)) {
+      throw error;
+    }
   }
 }

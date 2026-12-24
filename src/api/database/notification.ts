@@ -5,7 +5,7 @@ import {
   getNotificationAllSeqs as databaseGetNotificationAllSeqs,
   LocalNotification,
 } from '@/sqls';
-import { converSqlExecResult, formatResponse } from '@/utils';
+import { converSqlExecResult, formatResponse, parseList } from '@/utils';
 import { getInstance } from './instance';
 
 export async function setNotificationSeq(
@@ -54,7 +54,7 @@ export async function batchInsertNotificationSeq(
   local_notification_seqs: string
 ): Promise<string> {
   try {
-    const list = JSON.parse(local_notification_seqs) as LocalNotification[];
+    const list = parseList<LocalNotification>(local_notification_seqs);
     const db = await getInstance();
 
     list.map(item => {

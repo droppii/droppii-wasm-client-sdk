@@ -1,5 +1,17 @@
 # Nhật ký đồng bộ Core → JS SDK
 
+## CHAT — Cờ `installed` và danh sách `"null"` ở local DB (0.9.3)
+
+Không port từ Core; sửa phía JS wrapper. Không đổi `.core-sync-state.json`.
+
+- `local_app_sdk_version` có cột `installed`; local DB cũ được thêm cột ở `alter093`, giữ nguyên dữ liệu.
+- `setAppSDKVersion` ghi như Core native làm với gorm: chỉ field khác giá trị rỗng (`""`, `false`) mới ghi đè, bảng luôn còn một dòng. `getAppSDKVersion` trả `installed` kiểu boolean.
+- Hàm nhận danh sách dạng chuỗi JSON coi `"null"` (slice nil của Go) như `"[]"`. Danh sách rỗng không còn gây lỗi SQL ở các hàm `batchInsert*` và `getStrangerInfo`.
+- `markConversationAllMessageAsRead`, `searchAllMessageByContentType`: Core truyền login user ID và một content type, không phải danh sách; với `"null"` và `"[]"` thì không đổi dòng nào và trả kết quả rỗng.
+
+Kiểm chứng: `npm test` chạy các hàm trên với sql.js thật trong bộ nhớ (`test/api/database/`); chưa kiểm trên trình duyệt với IndexedDB.
+
+
 ## DOC-39 — Tin phiên team realtime (0.9.1)
 
 Core chưa merge vào dev (gói openimsdk-core của DOC-39, commit `4b50fe7cbd95`). Audit core-sync kế tiếp sẽ ghi vào `.core-sync-state.json` sau khi core merge. Cần `openIM.wasm` build từ Core có `OnRecvTeamSessionMessage`.

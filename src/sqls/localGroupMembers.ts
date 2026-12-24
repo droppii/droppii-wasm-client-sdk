@@ -345,6 +345,9 @@ export function batchInsertGroupMember(
   db: Database,
   localGroupMember: LocalGroupMember[]
 ): QueryExecResult[] {
+  if (localGroupMember.length === 0) {
+    return [];
+  }
   const sql = squel
     .insert()
     .into('local_group_members')

@@ -14,6 +14,7 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  parseList,
 } from '@/utils';
 import { getInstance } from './instance';
 
@@ -90,7 +91,7 @@ export async function getBlackInfoList(
 
     const execResult = databaseGetBlackInfoList(
       db,
-      JSON.parse(blockUserIDListStr)
+      parseList(blockUserIDListStr)
     );
 
     return formatResponse(converSqlExecResult(execResult[0], 'CamelCase'));

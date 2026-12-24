@@ -232,6 +232,9 @@ export function batchInsertMessageList(
   messageList: ClientMessage[]
 ): QueryExecResult[] {
   _initLocalChatLogsTable(db, conversationID);
+  if (messageList.length === 0) {
+    return [];
+  }
   const sql = squel
     .insert()
     .into(`'chat_logs_${conversationID}'`)

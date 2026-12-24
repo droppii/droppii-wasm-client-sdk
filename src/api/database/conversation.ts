@@ -35,6 +35,7 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  parseList,
 } from '@/utils';
 import { getInstance } from './instance';
 
@@ -194,7 +195,7 @@ export async function getMultipleConversation(
 ): Promise<string> {
   try {
     const db = await getInstance();
-    const idList = JSON.parse(conversationIDList);
+    const idList = parseList<string>(conversationIDList);
 
     const execResult = databaseGetMultipleConversation(db, idList);
 
@@ -698,7 +699,7 @@ export async function setMultipleConversationRecvMsgOpt(
     const db = await getInstance();
     databaseSetMultipleConversationRecvMsgOpt(
       db,
-      JSON.parse(conversationIDListStr),
+      parseList(conversationIDListStr),
       opt
     );
 
