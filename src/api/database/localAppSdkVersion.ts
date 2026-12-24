@@ -28,7 +28,7 @@ export async function getAppSDKVersion(): Promise<string> {
     }
 
     return formatResponse(
-      converSqlExecResult(execResult[0], 'CamelCase', [])[0]
+      converSqlExecResult(execResult[0], 'CamelCase', ['installed'])[0]
     );
   } catch (e) {
     console.error(e);
@@ -53,18 +53,24 @@ export async function setAppSDKVersion(
 
     const execResult = databaseGetAppSDKVersion(db);
 
-    const result = converSqlExecResult(execResult[0], 'CamelCase', []);
-    if (result[0] && result[0].version) {
-      databaseUpdateAppSDKVersion(
-        db,
-        result[0].version as string,
-        localAppSDKVersion
-      );
-      return formatResponse('');
-    } else {
+    const [current] = converSqlExecResult(execResult[0], 'CamelCase', []);
+    if (!current) {
       databaseInsertAppSDKVersion(db, localAppSDKVersion);
       return formatResponse('');
     }
+
+    // Core sends the whole struct with the fields it did not set at their zero
+    // value, so only the set ones overwrite the row (as gorm does natively).
+    const changes: LocalAppSDKVersion = {};
+    Object.keys(localAppSDKVersion).forEach(k => {
+      if (localAppSDKVersion[k]) {
+        changes[k] = localAppSDKVersion[k];
+      }
+    });
+    if (Object.keys(changes).length > 0) {
+      databaseUpdateAppSDKVersion(db, current.version as string, changes);
+    }
+    return formatResponse('');
   } catch (e) {
     console.error(e);
 

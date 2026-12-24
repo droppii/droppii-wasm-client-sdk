@@ -38,6 +38,9 @@ export function batchInsertConversationUnreadMessageList(
   db: Database,
   messageList: ClientLocalConversationUnreadMessage[]
 ): QueryExecResult[] {
+  if (messageList.length === 0) {
+    return [];
+  }
   const sql = squel
     .insert()
     .into('local_conversation_unread_messages')

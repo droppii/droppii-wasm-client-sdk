@@ -26,6 +26,9 @@ export function getStrangerInfo(
   db: Database,
   userIDList: string[]
 ): QueryExecResult[] {
+  if (userIDList.length === 0) {
+    return [];
+  }
   const ids = userIDList.map(v => `'${v}'`);
   return db.exec(
     `

@@ -30,6 +30,7 @@ import {
   convertToSnakeCaseObject,
   deserializeArrayFields,
   formatResponse,
+  parseList,
   serializeArrayFields,
 } from '@/utils';
 import { getInstance } from './instance';
@@ -135,7 +136,7 @@ export async function getGroupSomeMemberInfo(
     const execResult = databaseGetGroupSomeMemberInfo(
       db,
       groupID,
-      JSON.parse(userIDListStr)
+      parseList(userIDListStr)
     );
 
     return formatResponse(
@@ -246,7 +247,7 @@ export async function getGroupMemberListByUserIDs(
       db,
       groupID,
       filter,
-      JSON.parse(userIDs)
+      parseList(userIDs)
     );
 
     return formatResponse(
@@ -330,7 +331,7 @@ export async function getGroupMemberListSplitByJoinTimeFilter(
       count,
       joinTimeBegin,
       joinTimeEnd,
-      JSON.parse(userIDListStr)
+      parseList(userIDListStr)
     );
 
     return formatResponse(

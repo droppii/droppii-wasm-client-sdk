@@ -122,3 +122,12 @@ export function deserializeArrayFields(
 
   return ret;
 }
+
+// Go marshals an empty (nil) slice as "null": read it as an empty list.
+export function parseList<T>(listStr: string): T[] {
+  return (JSON.parse(listStr) ?? []) as T[];
+}
+
+export function isEmptyList(value: unknown) {
+  return value === null || (Array.isArray(value) && value.length === 0);
+}

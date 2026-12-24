@@ -18,6 +18,7 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  parseList,
 } from '@/utils';
 import { getInstance } from './instance';
 
@@ -283,7 +284,7 @@ export async function getGroups(groupIDListStr: string): Promise<string> {
   try {
     const db = await getInstance();
 
-    const execResult = databaseGetGroups(db, JSON.parse(groupIDListStr));
+    const execResult = databaseGetGroups(db, parseList(groupIDListStr));
     const allJoinedGroupList = converSqlExecResult(
       execResult[0],
       'CamelCase',
@@ -308,7 +309,7 @@ export async function batchInsertGroup(
   try {
     const db = await getInstance();
 
-    const list = JSON.parse(localGroupListStr) as LocalGroup[];
+    const list = parseList<LocalGroup>(localGroupListStr);
 
     list.map(item => {
       const localGroup = convertToSnakeCaseObject(

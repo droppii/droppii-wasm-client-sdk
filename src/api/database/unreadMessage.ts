@@ -4,7 +4,7 @@ import {
   batchInsertConversationUnreadMessageList as databaseBatchInsertConversationUnreadMessageList,
   deleteConversationUnreadMessageList as databaseDeleteConversationUnreadMessageList,
 } from '@/sqls';
-import { convertToSnakeCaseObject, formatResponse } from '@/utils';
+import { convertToSnakeCaseObject, formatResponse, parseList } from '@/utils';
 import { getInstance } from './instance';
 
 export async function deleteConversationUnreadMessageList(
@@ -34,8 +34,8 @@ export async function batchInsertConversationUnreadMessageList(
 ): Promise<string> {
   try {
     const db = await getInstance();
-    const messageList = (
-      JSON.parse(messageListStr) as ClientLocalConversationUnreadMessage[]
+    const messageList = parseList<ClientLocalConversationUnreadMessage>(
+      messageListStr
     ).map((v: Record<string, unknown>) => convertToSnakeCaseObject(v));
 
     const execResult = databaseBatchInsertConversationUnreadMessageList(

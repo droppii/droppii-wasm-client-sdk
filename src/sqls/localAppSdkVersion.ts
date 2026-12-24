@@ -1,5 +1,6 @@
 import squel from 'squel';
 import { Database, QueryExecResult } from '@jlongster/sql.js';
+import { escapeString } from '@/utils/escape';
 
 export type LocalAppSDKVersion = { [key: string]: any };
 
@@ -8,6 +9,7 @@ export function localAppSDKVersions(db: Database): QueryExecResult[] {
     `
       create table if not exists 'local_app_sdk_version' (
         'version'         varchar(255),
+        'installed'       numeric,
         primary key  ('version')
     ) 
       `
@@ -44,7 +46,7 @@ export function updateAppSDKVersion(
     .update()
     .table('local_app_sdk_version')
     .setFields(localAppSDKVersion)
-    .where(`version = '${oldVersion}'`)
+    .where(`version = ${escapeString(oldVersion)}`)
     .toString();
 
   return db.exec(sql);

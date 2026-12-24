@@ -38,6 +38,8 @@ import {
   convertObjectField,
   convertToSnakeCaseObject,
   formatResponse,
+  isEmptyList,
+  parseList,
 } from '@/utils';
 import { getInstance } from './instance';
 
@@ -86,7 +88,7 @@ export async function getAlreadyExistSeqList(
     const execResult = databaseGetAlreadyExistSeqList(
       db,
       conversationID,
-      JSON.parse(lostSeqListStr)
+      parseList(lostSeqListStr)
     );
 
     return formatResponse(
@@ -183,18 +185,21 @@ export async function getMessagesByClientMsgIDs(
 ): Promise<string> {
   try {
     const db = await getInstance();
+    const clientMsgIDList = parseList<string>(clientMsgIDListStr);
 
     const execResult = databaseGetMessagesByClientMsgIDs(
       db,
       conversationID,
-      JSON.parse(clientMsgIDListStr)
+      clientMsgIDList
     );
 
     if (execResult.length === 0) {
       return formatResponse(
         '',
         DatabaseErrorCode.ErrorNoRecord,
-        `no message with clientMsgIDListStr ${clientMsgIDListStr}`
+        `no message with clientMsgIDListStr ${
+          clientMsgIDList.length ? clientMsgIDListStr : '[]'
+        }`
       );
     }
 
@@ -226,7 +231,7 @@ export async function getMessagesBySeqs(
     const execResult = databaseGetMessagesBySeqs(
       db,
       conversationID,
-      JSON.parse(seqListStr)
+      parseList(seqListStr)
     );
 
     return formatResponse(
@@ -464,7 +469,7 @@ export async function batchInsertMessageList(
 ): Promise<string> {
   try {
     const db = await getInstance();
-    const messageList = (JSON.parse(messageListStr) as ClientMessage[]).map(
+    const messageList = parseList<ClientMessage>(messageListStr).map(
       (v: Record<string, unknown>) => convertToSnakeCaseObject(v)
     );
 
@@ -520,7 +525,7 @@ export async function getMultipleMessage(
     const execResult = databaseGetMultipleMessage(
       db,
       conversationID,
-      JSON.parse(messageIDStr)
+      parseList(messageIDStr)
     );
 
     return formatResponse(
@@ -557,8 +562,8 @@ export async function searchMessageByKeyword(
     const execResult = databaseSearchMessageByKeyword(
       db,
       conversationID,
-      JSON.parse(contentTypeStr),
-      JSON.parse(keywordListStr),
+      parseList(contentTypeStr),
+      parseList(keywordListStr),
       keywordListMatchType,
       startTime,
       endTime,
@@ -598,7 +603,7 @@ export async function searchMessageByContentType(
     const execResult = databaseSearchMessageByContentType(
       db,
       conversationID,
-      JSON.parse(contentTypeStr),
+      parseList(contentTypeStr),
       startTime,
       endTime,
       offset,
@@ -637,8 +642,8 @@ export async function searchMessageByContentTypeAndKeyword(
     const execResult = databaseSearchMessageByContentTypeAndKeyword(
       db,
       conversationID,
-      JSON.parse(contentTypeStr),
-      JSON.parse(keywordListStr),
+      parseList(contentTypeStr),
+      parseList(keywordListStr),
       keywordListMatchType,
       startTime,
       endTime
@@ -794,7 +799,7 @@ export async function markConversationMessageAsReadBySeqs(
     databaseMarkConversationMessageAsReadBySeqs(
       db,
       conversationID,
-      JSON.parse(seqListStr),
+      parseList(seqListStr),
       loginUserID
     );
 
@@ -821,7 +826,7 @@ export async function markConversationMessageAsRead(
     databaseMarkConversationMessageAsRead(
       db,
       conversationID,
-      JSON.parse(clientMsgIDListStr),
+      parseList(clientMsgIDListStr),
       loginUserID
     );
 
@@ -881,7 +886,7 @@ export async function deleteConversationMsgs(
     const execResult = databaseDeleteConversationMsgs(
       db,
       conversationID,
-      JSON.parse(clientMsgIDListStr)
+      parseList(clientMsgIDListStr)
     );
 
     return formatResponse(execResult);
@@ -902,12 +907,14 @@ export async function markConversationAllMessageAsRead(
 ): Promise<string> {
   try {
     const db = await getInstance();
+    // Core passes the login user ID here, not a list. Without one the update
+    // would mark every message of the conversation, so it changes nothing.
+    const loginUserID = JSON.parse(clientMsgIDListStr);
+    if (isEmptyList(loginUserID)) {
+      return formatResponse(0);
+    }
 
-    databaseMarkConversationAllMessageAsRead(
-      db,
-      conversationID,
-      JSON.parse(clientMsgIDListStr)
-    );
+    databaseMarkConversationAllMessageAsRead(db, conversationID, loginUserID);
 
     return formatResponse(db.getRowsModified());
   } catch (e) {
@@ -927,11 +934,16 @@ export async function searchAllMessageByContentType(
 ): Promise<string> {
   try {
     const db = await getInstance();
+    // Core passes one content type here, not a list.
+    const contentType = JSON.parse(clientMsgIDListStr);
+    if (isEmptyList(contentType)) {
+      return formatResponse([]);
+    }
 
     const execResult = databaseSearchAllMessageByContentType(
       db,
       conversationID,
-      JSON.parse(clientMsgIDListStr)
+      contentType
     );
 
     return formatResponse(
