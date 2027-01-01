@@ -1,4 +1,5 @@
 {
+  "toolchain": "node-20",
   "components": {
     "droppii-wasm-client-sdk": {
       "path": ".",
@@ -7,5 +8,5 @@
       "test": ["bash", "-c", "npm test -- --ci"]
     }
   },
-  "requires": ["node"]
+  "registries": ["npm"]
 }
